@@ -82,3 +82,14 @@ $ ./sat2sud < assign.txt
 Inputs are limited to only Sudoku puzzles that:
 - have only one solution.
 - can be solved with only reasoning, i.e., with no search.
+
+
+Optimizations: 
+
+should i not add every cell has at least 1 number for those that are already defined or this optimization isn't needed?
+Not needed, and don't do it. Skipping them is a valid optimization, but it's not worth it here.
+Your report compares the minimal and extended encodings. You want the clause counts to match the paper (8,829 and 11,988) so you can show the sizes are right. Skipping given cells makes the count vary per puzzle.
+It saves nothing measurable. At most 81 clauses out of ~12,000, and minisat removes them instantly through unit propagation.
+It adds code and bug risk. cell_at_least_one() would need the grid passed in, so it stops being the same for every puzzle.
+
+Create 1 loop and add CNF variables that way but running time is a contsant.

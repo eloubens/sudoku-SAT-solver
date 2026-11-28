@@ -2,4 +2,11 @@
 
 import sys
 from sudoku_sat import encode
-encode(sys.stdin.read(), extendedEncoding=False)
+from sudoku_sat import convertToDIMACS
+
+def main():
+    clauses = encode(sys.stdin.read(), extendedEncoding=False)
+    print(convertToDIMACS(clauses))
+    
+if __name__ == "__main__":
+    main()
