@@ -17,7 +17,10 @@ def eachNumAtMostOnceInEachRow():
         for z in range(1, 10):
             for x in range(1, 9):
                 for i in range(x + 1, 10):
-                    clauses.append([ -convertToVarNum(x, y, z),  -convertToVarNum(i, y, z)])
+                    clauses.append([
+                        -convertToVarNum(x, y, z),
+                        -convertToVarNum(i, y, z)
+                        ])
     return clauses
 
 def eachNumAtMostOnceInEachCol():
@@ -26,7 +29,10 @@ def eachNumAtMostOnceInEachCol():
         for z in range(1, 10):
             for y in range(1, 9):
                 for i in range(y + 1, 10):
-                    clauses.append([ -convertToVarNum(x, y, z),  -convertToVarNum(x, i, z)])
+                    clauses.append([
+                        -convertToVarNum(x, y, z),
+                        -convertToVarNum(x, i, z)
+                        ])
     return clauses
 
 def eachNumAtMostOnceInSmallGrid():
@@ -37,7 +43,13 @@ def eachNumAtMostOnceInSmallGrid():
                 for x in range(1, 4):
                     for y in range(1, 4):
                         for k in range(y + 1, 4):
-                            clauses.append([ -convertToVarNum(3 * i + x, 3 * j + y,  z),  -convertToVarNum(3 * i + x, 3 * j + k, z)])
-                            for l in range(1,4):
-                                clauses.append([ -convertToVarNum(3 * i + y, 3 * j + x,  z),  -convertToVarNum(3 * i + k, 3 * j + l, z)])
+                            clauses.append([
+                                -convertToVarNum(3 * i + x, 3 * j + y,  z),
+                                -convertToVarNum(3 * i + x, 3 * j + k, z)
+                                ])
+                            for l in range(1, 4):
+                                clauses.append([
+                                    -convertToVarNum(3 * i + y, 3 * j + x,  z),
+                                    -convertToVarNum(3 * i + k, 3 * j + l, z)
+                                    ])
     return clauses

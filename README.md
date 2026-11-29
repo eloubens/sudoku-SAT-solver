@@ -1,29 +1,44 @@
 # sudoku-SAT-solver
+Name: Elizabeth Loubenski
+
+ID: 20941189
+
 A collection of executables that solve a sudoku puzzle. 
 
-The `sud2sat` or `sud2sat1` converts a sudoku puzzle into a CNF formula. After feeding the formula to `minisat` (a SAT solver), `sat2sud`or `sat2sud1` then displays the solved sudoku puzzle visually.
+`sud2sat` ( or `sud2sat1` for extended encodings) convert a sudoku puzzle into a CNF formula. After feeding the formula to `minisat` (a SAT solver), `sat2sud` (or `sat2sud1` for extended encodings) then displays the solved sudoku puzzle visually.
 
 ## Contents
 | File | Description |
 |------|--------|
-|`sud2sat`| Reads a Sudoku puzzle from STDIN and outputs a CNF description (in DIMACS format) to STDOUT using **minimal encodings**.|
-|`sat2sud`| Reads output produced by `miniSAT` from STDIN,and outputs the solved sudoku puzzle to STDOUT using **minimal encodings**.|
+|`sud2sat`| Reads a Sudoku puzzle from STDIN and outputs a CNF formula (in DIMACS format) to STDOUT using just the **minimal encodings**.|
+|`sat2sud`| Reads output produced by `miniSAT` from STDIN (CNF formula constructed using **minimal encodings**), and outputs the solved sudoku puzzle to STDOUT.|
 |`sud2sat1`| Same as `sud2sat` using **extended encodings**.|
 |`sat2sud1`| Same as `sat2sud` using **extended encodings**.|
-| `report.pdf`| Background, implementation details, test results.
-| `README.md`| This file
+| `report.pdf`| A report detailing background information, implementation details, and test results.
+| `README.md`| This file.
+| `Makefile`| A makefile that runs the commands to make the executable files runnable.
+|`sudoku_sat.py`| Main implementation details, wrapped by `sud2sat`, `sud2sat1`, `sat2sud`, and `sat2sud1`. |
+|`minimalEncodings.py`| Helper functions to construct the CNF clauses using the **minimal encodings**. |
+|`extendedEncodings.py`| Helper functions to construct the CNF clauses using the **extended encodings**.|
+|`helpers.py`| Implementation helper functions; parsing, format, conversions.|
+
 
 ## Requirements
 
 - **python3** : The program was written and tested using `Python 3.15.2` on macOS.
-- **No compilation needed** : The programs are Python scripts starting with `#! /usr/bin/env python3`.
-- **minisat**: which is a SAT solver, must be installed seperately on your OS. You can install it using homebrew by running `brew install minisat`.
+- **No compilation needed** : The executables are Python scripts starting with `#! /usr/bin/env python3`.
+- **minisat**: This is the CNF formula satisfiabilty solver. It must be installed seperately on your OS. You can install it using homebrew by running `brew install minisat`.
+- If you get a `permission denied` error, make the scripts runnable by either executing Option 1 (run the commands) or Option 2 (run a makefile that contains the commands) in your terminal :
 
-If you get a `permission denied` error, make the scripts runnable by executing the following command in your terminal:
+Option 1)
 ```bash
-chmod +x sud2sat sat2sud sud2sat1 sat2sud1
+$ chmod +x sud2sat sat2sud sud2sat1 sat2sud1
 ```
-## Usage
+Option 2)
+```bash
+$ make 
+```
+## Usage Example
  
 **Minimal encoding:**
  
@@ -43,53 +58,46 @@ minisat puzzle.cnf assign.txt > stat.txt
 minisat puzzle.cnf assign.txt > stat.txt
 ./sat2sud1 < assign.txt > solution.txt
 ```
+**Example With Visible Input/Output:**
+ 
+```
+$ cat puzzle.txt
+...1.5...
+14....67.
+.8...24..
+.63.7..1.
+9.......3
+.1..9.52.
+..72...8.
+.26....35
+...4.9...
+$ ./sud2sat <puzzle.txt >puzzle.cnf
+$ minisat puzzle.cnf assign.txt >stat.txt
+$ ./sat2sud <assign.txt >solution.txt
+$ cat solution.txt
+672 145 398
+145 983 672
+389 762 451
+263 574 819
+958 621 743
+714 398 526
+597 236 184
+426 817 935
+831 459 267
+```
+
  
 ## Input / Output Format of Combined Executables
  
-**Input:** 81 characters (`puzzle.txt`). Digits `1`-`9` are the entries from the sudoku puzzle. `0`, `.`, `*`, and `?` mean blank. Whitespace and newlines are ignored.
+**Input:** 81 characters (see `puzzle.txt` for an example). Digits `1`-`9` are the valid entries for the sudoku puzzle. `0`, `.`, `*`, and `?` mean blank. Whitespace and newlines are ignored.
  
-**Output:** 9 rows of 9 digits, grouped in threes (`solution.txt`).
+**Output:** 9 rows of 9 digits, grouped in threes (see `solution.txt` for an example).
  
- **Note:** after running ` minisat puzzle.cnf assign.txt > stat.txt`, 
+ **How minisat works:** after running ` minisat puzzle.cnf assign.txt > stat.txt`, 
  
  `assign.txt` will consist of one of the following options:
  1.  The first line containing "UNSAT", if the formula is unsatisfiable.
- 2. The first line containing "SAT", and the second line containing a satisfiable assignment - a sequence of positive and negative variable numbers followed by 0. Positive numbers indicate the variable is assigned true. Negative numbers indicate that the variable is assigned false. 
+ 2. The first line containing "SAT", and the second line containing a satisfiable assignment: a sequence of positive and negative variable numbers followed by 0. Positive numbers indicate the variable is assigned true. Negative numbers indicate that the variable is assigned false. 
 
  `stat.txt` will consist of various information and statistics about the execution of the command.
  
-### Example
- 
-[Replace with real output from your program.]
- 
-```
-$ ./sud2sat < puzzle.txt > puzzle.cnf
-$ minisat puzzle.cnf assign.txt > stat.txt
-$ ./sat2sud < assign.txt
-672 145 398
-145 983 672
-...
-```
- 
-## Implementation Notes
- 
-- Variable `(i, j, k)` (cell in row `i`, column `j` contains digit `k`) maps to `81(i-1) + 9(j-1) + (k-1) + 1`. `sat2sud` inverts this to recover row, column, and digit.
-- [How the fixed rule clauses are generated or stored.]
-- [How the clause count in the `p cnf` header is computed.]
-- [Anything unusual you did.]
-## Known Limitations
- 
-Inputs are limited to only Sudoku puzzles that:
-- have only one solution.
-- can be solved with only reasoning, i.e., with no search.
-
-
-Optimizations: 
-
-should i not add every cell has at least 1 number for those that are already defined or this optimization isn't needed?
-Not needed, and don't do it. Skipping them is a valid optimization, but it's not worth it here.
-Your report compares the minimal and extended encodings. You want the clause counts to match the paper (8,829 and 11,988) so you can show the sizes are right. Skipping given cells makes the count vary per puzzle.
-It saves nothing measurable. At most 81 clauses out of ~12,000, and minisat removes them instantly through unit propagation.
-It adds code and bug risk. cell_at_least_one() would need the grid passed in, so it stops being the same for every puzzle.
-
-Create 1 loop and add CNF variables that way but running time is a contsant.
