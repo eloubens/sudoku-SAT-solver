@@ -1,0 +1,3 @@
+cd sudoku-SAT-solver/Testing_and_Results
+python3 harness.py euler p096_sudoku.txt ../
+python3 harness.py top95 top95.txt ../
