@@ -1,0 +1,80 @@
+~/github/sudoku-SAT-solver/other$ python3 harness.py euler p096_sudoku.txt ../
+loaded 50 puzzles from p096_sudoku.txt
+  minimal: 10/50
+  minimal: 20/50
+  minimal: 30/50
+  minimal: 40/50
+  minimal: 50/50
+
+=== euler / minimal encoding: 50 puzzles, 50 solved+valid, 0 failed ===
+statistic                  average   worst (max)
+clauses                       8857          8865
+encode time (s)            0.01451       0.02668
+restarts                      1.02             2
+conflicts                     8.56           123
+decisions                    17.24           169
+propagations                 934.7          4690
+conflict literals            49.94           900
+Memory used                  4.859          5.13
+CPU time                  0.004811      0.006064
+  extended: 10/50
+  extended: 20/50
+  extended: 30/50
+  extended: 40/50
+  extended: 50/50
+
+=== euler / extended encoding: 50 puzzles, 50 solved+valid, 0 failed ===
+statistic                  average   worst (max)
+clauses                  1.202e+04     1.202e+04
+encode time (s)            0.01519       0.01724
+restarts                         1             1
+conflicts                     0.28             4
+decisions                      1.5             6
+propagations                 741.2           934
+conflict literals             0.62            11
+Memory used                  4.849          4.97
+CPU time                  0.004794      0.005604
+~/github/sudoku-SAT-solver/other$ python3 harness.py top95 top95.txt ../
+loaded 95 puzzles from top95.txt
+  minimal: 10/95
+  minimal: 20/95
+  minimal: 30/95
+  minimal: 40/95
+  minimal: 50/95
+  minimal: 60/95
+  minimal: 70/95
+  minimal: 80/95
+  minimal: 90/95
+
+=== top95 / minimal encoding: 95 puzzles, 95 solved+valid, 0 failed ===
+statistic                  average   worst (max)
+clauses                       8850          8855
+encode time (s)            0.01462       0.02436
+restarts                     1.937            13
+conflicts                    155.3          1900
+decisions                    264.3          3108
+propagations                  6796     7.353e+04
+conflict literals             1954     3.192e+04
+Memory used                  4.926          5.44
+CPU time                   0.00592       0.01528
+  extended: 10/95
+  extended: 20/95
+  extended: 30/95
+  extended: 40/95
+  extended: 50/95
+  extended: 60/95
+  extended: 70/95
+  extended: 80/95
+  extended: 90/95
+
+=== top95 / extended encoding: 95 puzzles, 95 solved+valid, 0 failed ===
+statistic                  average   worst (max)
+clauses                  1.201e+04     1.201e+04
+encode time (s)            0.01565       0.01855
+restarts                         1             1
+conflicts                    10.84            45
+decisions                    23.77            79
+propagations                  1461          3774
+conflict literals            63.03           277
+Memory used                  5.002          5.23
+CPU time                  0.005376      0.005999

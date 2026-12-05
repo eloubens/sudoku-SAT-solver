@@ -25,13 +25,16 @@ def parsePuzzle(input):
 # a unique number.
 # i, j, k in {1-9}.
 def convertToVarNum(i, j, k):
-    return 81 * (i - 1) + 9 * (j - 1) + (k - 1) + 1 
+    return 81 * (i - 1) + 9 * (j - 1) + k
 
-# reverses convertToVarNum.
+# reverses convertToVarNum. 
+# n >= 0 is an indexed position.
+# 0 <= i,j <= 8 is in an indexed cell position.
+# 1 <= z <= 9. 
 def convertToCellTriple(n):
     x = n // 81
     y = (n % 81) // 9
-    z = (n % 9)           # same as (n % 81 % 9) // 1 
+    z = (n % 9) # same as (n % 81 % 9) // 1 
     return (x , y , z + 1)
 
 # formats clauses containing variable numbers (ints) into 
